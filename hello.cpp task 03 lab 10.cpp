@@ -6,31 +6,42 @@ using namespace std;
 
 int main()
 {
-    int limit;
-    int counter = 1;
+    int n, counter = 1;
+    int sum = 0, evenSum = 0, oddSum = 0;
+    double average;
 
-    cout << "Enter the limit: ";
-    cin >> limit;
+    cout << "Enter a number: ";
+    cin >> n;
 
-    cout << "Counting up: ";
-
-    while (counter <= limit)
+    while (counter <= n)
     {
-        cout << counter << " ";
+        sum = sum + counter;
+
+        if (counter % 2 == 0)
+        {
+            evenSum = evenSum + counter;
+        }
+        else
+        {
+            oddSum = oddSum + counter;
+        }
+
         counter++;
     }
 
-    cout << endl;
+    cout << "Sum = " << sum << endl;
+    cout << "Even Sum = " << evenSum << endl;
+    cout << "Odd Sum = " << oddSum << endl;
 
-    cout << "Counting down: ";
-
-    while (limit >= 1)
+    if (n > 0)
     {
-        cout << limit << " ";
-        limit--;
+        average = sum * 1.0 / n;
+        cout << "Average = " << average << endl;
     }
-
-    cout << endl;
+    else
+    {
+        cout << "Average cannot be calculated." << endl;
+    }
 
     return 0;
 }
