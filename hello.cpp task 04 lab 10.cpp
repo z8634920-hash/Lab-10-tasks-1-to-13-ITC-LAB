@@ -6,41 +6,38 @@ using namespace std;
 
 int main()
 {
-    int n, counter = 1;
-    int sum = 0, evenSum = 0, oddSum = 0;
-    double average;
+    int number, original;
+    int digit, digitCount = 0;
+    int digitSum = 0, reversed = 0;
 
-    cout << "Enter a number: ";
-    cin >> n;
+    cout << "Enter a positive number: ";
+    cin >> number;
 
-    while (counter <= n)
+    original = number;
+
+    while (number > 0)
     {
-        sum = sum + counter;
+        digit = number % 10;
 
-        if (counter % 2 == 0)
-        {
-            evenSum = evenSum + counter;
-        }
-        else
-        {
-            oddSum = oddSum + counter;
-        }
+        digitCount++;
+        digitSum = digitSum + digit;
 
-        counter++;
+        reversed = reversed * 10 + digit;
+
+        number = number / 10;
     }
 
-    cout << "Sum = " << sum << endl;
-    cout << "Even Sum = " << evenSum << endl;
-    cout << "Odd Sum = " << oddSum << endl;
+    cout << "Number of digits: " << digitCount << endl;
+    cout << "Sum of digits: " << digitSum << endl;
+    cout << "Reversed number: " << reversed << endl;
 
-    if (n > 0)
+    if (original == reversed)
     {
-        average = sum * 1.0 / n;
-        cout << "Average = " << average << endl;
+        cout << original << " is a palindrome";
     }
     else
     {
-        cout << "Average cannot be calculated." << endl;
+        cout << original << " is not a palindrome";
     }
 
     return 0;
